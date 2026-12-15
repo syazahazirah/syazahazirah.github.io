@@ -1,44 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4b101f">
+<title>Your Name — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#4b101f;--wine2:#681d32;--rose:#a66c7b;--cream:#fbf1ed;--paper:#f5e5df;--ink:#30151d;--muted:#785e64;--line:#d9b9bd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,88%);margin:auto}
+header{background:radial-gradient(ellipse at 78% 40%,#76263c 0,transparent 35%),linear-gradient(125deg,#350914,#581426 65%,#42101e);color:var(--cream);overflow:hidden;position:relative}
+nav{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff25}
+.brand{font:600 27px "Playfair Display",serif;letter-spacing:.04em}
+.navlinks{display:flex;gap:30px;font-size:13px;color:#f5e5df}
+.navlinks a:hover{color:#dbaab7}
+.nav-cta{border:1px solid #e9cbd0;border-radius:99px;padding:10px 18px;font-size:12px}
+.hero{min-height:590px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px;padding:75px 0 100px;position:relative}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#c997a5;font-weight:700}
+.hero h1{font:400 clamp(54px,7vw,94px)/1.02 "Playfair Display",serif;margin:18px 0 22px;letter-spacing:-.04em}
+.hero h1 em{font-weight:400;color:#d7a8b4}
+.hero p{max-width:520px;color:#ead4d8;font-size:16px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:14px;border:1px solid #e7c4cc;border-radius:99px;padding:12px 22px;font-size:12px;transition:.25s}
+.btn:hover{transform:translateY(-3px);background:#ffffff12}
+.btn.light{background:var(--cream);color:var(--wine);border-color:var(--cream)}
+.hero-art{height:390px;position:relative;display:flex;align-items:center;justify-content:center}
+.photo-frame{height:355px;width:270px;border:1px solid #dcb8c3;border-radius:150px 150px 12px 12px;padding:10px;transform:rotate(3deg);background:#ffffff10;position:relative;z-index:2}
+.photo-placeholder{height:100%;border-radius:140px 140px 8px 8px;background:linear-gradient(145deg,#b47c89,#6b273b 55%,#3b0d1a);display:flex;align-items:center;justify-content:center;text-align:center;color:#f7e7e4;font:italic 20px "Playfair Display",serif;padding:25px}
+.orbit{position:absolute;width:440px;height:160px;border:1px solid #d5a4b0;border-radius:50%;transform:rotate(-28deg)}
+.spark{position:absolute;color:#f4d8dd;font-size:35px}
+.spark.one{top:38px;right:5%}.spark.two{bottom:35px;left:3%;font-size:25px}
+.wave{height:42px;background:var(--cream);position:absolute;bottom:-1px;left:-2%;width:104%;border-radius:48% 52% 0 0/100% 100% 0 0}
+section{padding:100px 0}
+.section-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);font-weight:700}
+h2{font:500 clamp(36px,4.4vw,56px)/1.1 "Playfair Display",serif;letter-spacing:-.025em;color:var(--wine);margin:12px 0 25px}
+.about-grid{display:grid;grid-template-columns:.7fr 1.2fr .8fr;gap:45px;align-items:center}
+still{display:block}
+.about-photo{height:280px;background:linear-gradient(150deg,#e3c5c1,#8c4c5c);border-radius:140px 140px 8px 8px;display:flex;align-items:center;justify-content:center;color:#fff6f0;font:italic 18px "Playfair Display",serif;text-align:center;padding:20px}
+.about-copy p{color:var(--muted);max-width:560px}
+.facts{border-left:1px solid var(--line);padding-left:25px;font-size:13px;color:var(--muted)}
+.facts div{margin:14px 0}.facts strong{display:block;color:var(--wine);font-weight:600}
+.education{background:#f1dfda}
+.edu-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:80px}
+.subtext{color:var(--muted);max-width:330px}
+.timeline{border-left:1px solid #b77d8c;padding-left:30px}
+.timeline article{position:relative;padding:0 0 30px}
+.timeline article:before{content:"";position:absolute;left:-36px;top:8px;width:11px;height:11px;background:var(--wine);border-radius:50%;box-shadow:0 0 0 5px #f1dfda}
+.timeline h3{font:500 19px "Playfair Display",serif;color:var(--wine)}
+.timeline p{font-size:13px;color:var(--muted)}
+.projects{background:linear-gradient(130deg,#3d0c19,#641c31);color:var(--cream)}
+.projects h2{color:var(--cream)}
+.project-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px;gap:30px}
+.project-head .section-kicker{color:#d5a2af}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project{background:#f7e9e4;color:var(--ink);border-radius:12px;overflow:hidden;transition:.3s}
+.project:hover{transform:translateY(-7px);box-shadow:0 18px 35px #19040b45}
+.project-art{height:180px;background:linear-gradient(135deg,#d7a6ad,#77283f);display:flex;align-items:center;justify-content:center;color:#fff0ed;font:italic 28px "Playfair Display",serif}
+.project:nth-child(2) .project-art{background:linear-gradient(135deg,#b67c89,#481222)}
+.project:nth-child(3) .project-art{background:linear-gradient(135deg,#e0bfc0,#8e485c)}
+.project-info{padding:22px}
+.project-info small{color:#986777;letter-spacing:.12em;font-size:10px}
+.project-info h3{font:500 22px "Playfair Display",serif;color:var(--wine);margin:5px 0 8px}
+.project-info p{font-size:13px;color:var(--muted)}
+.events-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:75px}
+.event{display:grid;grid-template-columns:75px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.event-date{font-size:12px;color:var(--wine);letter-spacing:.08em}
+.event h3{font:500 20px "Playfair Display",serif;color:var(--wine)}
+.event p{font-size:13px;color:var(--muted)}
+.contact{background:radial-gradient(ellipse at 90% 100%,#76263c 0,transparent 35%),var(--wine);color:var(--cream)}
+.contact-grid{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.contact h2{color:var(--cream);max-width:650px}
+.contact p{color:#e5cbd1}
+.socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.socials a{border:1px solid #d9aab7;border-radius:99px;padding:9px 16px;font-size:12px}
+footer{background:#300812;color:#c9aab2;padding:22px 0;font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px}
+@media(max-width:850px){.navlinks{gap:14px}.navlinks a{font-size:12px}.hero{grid-template-columns:1fr;text-align:center;padding:60px 0 90px}.hero p{margin:auto}.actions{justify-content:center}.hero-art{height:340px}.photo-frame{height:310px;width:235px}.orbit{width:330px}.about-grid{grid-template-columns:1fr 1.5fr}.facts{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:20px 0 0;display:flex;gap:30px;flex-wrap:wrap}.edu-layout,.events-layout{grid-template-columns:1fr;gap:35px}.project-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrap{width:90%}nav{height:auto;padding:20px 0;flex-wrap:wrap;gap:16px}.navlinks{order:3;width:100%;justify-content:space-between;gap:8px}.nav-cta{font-size:11px}.hero h1{font-size:57px}.about-grid{grid-template-columns:1fr}.about-photo{height:220px;width:180px;margin:auto}.facts{display:block}.project-head{display:block}.project-grid{grid-template-columns:1fr}.project-art{height:160px}section{padding:70px 0}.contact-grid{display:block}.footer-inner{flex-direction:column}.event{grid-template-columns:60px 1fr}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
+<header id="home">
+  <div class="wrap">
     <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
+      <a class="brand" href="#home">✦ YOUR.</a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#events">Events</a><a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="#contact">✉ Let's Connect</a>
     </nav>
-  </header>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Portfolio · 2026</div>
+        <h1>Hi, I'm<br><em>Syaza Hazirah.</em></h1>
+        <p>Curious mind. Creative soul. Future technologist. I love exploring ideas, learning new things, and turning challenges into meaningful experiences.</p>
+        <div class="actions"><a class="btn" href="#projects">Explore My Work ↗</a><a class="btn" href="#about">A Little About Me</a></div>
+      </div>
+      <div class="hero-art"><div class="orbit"></div><span class="spark one">✦</span><span class="spark two">✧</span><div class="photo-frame"><div class="photo-placeholder">Add your<br>portrait here</div></div></div>
+      <div class="wave"></div>
+    </div>
+  </div>
+</header>
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
-    </section>
+<section id="about">
+ <div class="wrap about-grid">
+  <div class="about-photo">A photo /<br>personal visual</div>
+  <div class="about-copy"><div class="section-kicker">01 — About Me</div><h2>Turning curiosity<br>into possibilities.</h2><p>I'm a student with a passion for technology, creativity, and problem-solving. I enjoy learning through hands-on experiences, collaborating with others, and building ideas into something useful. This portfolio is a little collection of my journey so far.</p></div>
+  <div class="facts"><div><strong>✧ Currently</strong>Student / your course</div><div><strong>⌖ Based in</strong>Your city, Malaysia</div><div><strong>✉ Say hello</strong>your.email@example.com</div></div>
+ </div>
+</section>
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
-    </section>
+<section class="education" id="education">
+ <div class="wrap edu-layout">
+  <div><div class="section-kicker">02 — My Journey</div><h2>Education.</h2><p class="subtext">A journey of growth, learning, and new experiences. Replace these entries with your own academic background.</p></div>
+  <div class="timeline">
+   <article><h3>Degree / Programme Name</h3><p>Universiti Teknologi Malaysia · 2026 — Present</p><p>Relevant focus, subjects, or academic highlights.</p></article>
+   <article><h3>Foundation / Diploma</h3><p>Kolej Matrikulasi Johor · 2024 — 2026</p><p>A short description of your studies or achievements.</p></article>
+   <article><h3>Secondary Education</h3><p>Sm Sains Johor · 2019 — 2024</p><p>Activities, awards, or memorable academic milestones.</p></article>
+  </div>
+ </div>
+</section>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
-    </section>
-  </main>
+<section class="projects" id="projects">
+ <div class="wrap">
+  <div class="project-head"><div><div class="section-kicker">03 — What I've Built</div><h2>Selected Projects.</h2><p style="color:#e5cbd1">Ideas, experiments, and solutions I'm proud to share.</p></div><a class="btn" href="#contact">Collaborate ↗</a></div>
+  <div class="project-grid">+++
+   <article class="project"><div class="project-art">Project 01</div><div class="project-info"><small>DATA · ANALYSIS</small><h3>Project Title</h3><p>Briefly describe the challenge, your approach, and what you learned or achieved.</p></div></article>
+   <article class="project"><div class="project-art">Project 02</div><div class="project-info"><small>WEB · DEVELOPMENT</small><h3>Project Title</h3><p>Briefly describe the concept, technologies used, and the value of your project.</p></div></article>
+   <article class="project"><div class="project-art">Project 03</div><div class="project-info"><small>CREATIVE · TEAMWORK</small><h3>Project Title</h3><p>Highlight your contribution, creativity, and the skills you developed.</p></div></article>
+  </div>
+ </div>
+</section>
 
-  <footer><p>© 2026 Your Name</p></footer>
+<section id="events">
+ <div class="wrap events-layout">
+  <div><div class="section-kicker">04 — Beyond Academics</div><h2>Events &<br>Experiences.</h2><p class="subtext">Learning beyond the classroom and embracing new opportunities, one experience at a time.</p></div>
+  <div>
+   <article class="event"><div class="event-date">MONTH<br>2026</div><div><h3>Event / Workshop Name</h3><p>Role or participation · A short takeaway or memorable experience.</p></div></article>
+   <article class="event"><div class="event-date">MONTH<br>2025</div><div><h3>Event / Competition Name</h3><p>Participant / Volunteer · Skills and insights gained.</p></div></article>
+   <article class="event"><div class="event-date">MONTH<br>2025</div><div><h3>Community / Campus Activity</h3><p>Describe your involvement and the impact you made.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap contact-grid"><div><div class="section-kicker">05 — Let's Connect</div><h2>Have something<br>in mind?</h2><p>Let's connect, collaborate, and create something meaningful.</p><div class="socials"><a href="mailto:your.email@example.com">Email ↗</a><a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a></div></div><div style="font:italic 24px 'Playfair Display',serif;color:#d9aab7">“Always becoming.” ✦</div></div>
+</section>
+<footer><div class="wrap footer-inner"><span>© 2026 Syaza Hazirah. All rights reserved.</span><span>Made with care ♡</span></div></footer>
+<script>
+const revealTargets = document.querySelectorAll("section, .project, .timeline article, .event");
+revealTargets.forEach(el => {el.style.opacity="0";el.style.transform="translateY(18px)";el.style.transition="opacity .7s ease, transform .7s ease"});
+const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+ if(entry.isIntersecting){entry.target.style.opacity="1";entry.target.style.transform="translateY(0)";observer.unobserve(entry.target)}
+}),{threshold:.12});
+revealTargets.forEach(el=>observer.observe(el));
+</script>
 </body>
 </html>
+     
